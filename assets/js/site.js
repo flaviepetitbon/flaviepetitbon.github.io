@@ -11,7 +11,7 @@
     const a = b.dataset.act;
     if (a === 'prev' || a === 'next') {
       const t = b.closest('[data-carousel]')?.querySelector('[data-track]');
-      if (t) t.scrollBy({ left: (a === 'next' ? 1 : -1) * Math.min(t.clientWidth * 0.8, 380), behavior: reduce ? 'auto' : 'smooth' });
+      if (t) { const c = t.firstElementChild, g = parseFloat(getComputedStyle(t).columnGap) || 20; const st = c ? c.getBoundingClientRect().width + g : Math.min(t.clientWidth * 0.8, 380); t.scrollBy({ left: (a === 'next' ? 1 : -1) * st, behavior: reduce ? 'auto' : 'smooth' }); }
     } else if (a === 'pop') {
       const wasA = b.classList.contains('popA');
       b.classList.remove('popA', 'popB'); void b.offsetWidth; b.classList.add(wasA ? 'popB' : 'popA');
@@ -40,7 +40,7 @@
     t.addEventListener('touchstart', () => { stopped = true; }, { passive: true });
     setInterval(() => {
       if (paused || stopped || document.hidden) return;
-      const card = t.firstElementChild; const step = card ? card.getBoundingClientRect().width + 20 : 300;
+      const card = t.firstElementChild; const step = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(t).columnGap) || 20) : 300;
       if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({ left: 0, behavior: 'smooth' });
       else t.scrollBy({ left: step, behavior: 'smooth' });
     }, 3200);
