@@ -1,0 +1,32 @@
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setBubble = (w, open) => {
+    w.dataset.open = open ? 'true' : 'false';
+    w.querySelectorAll('[aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', open ? 'true' : 'false'));
+    const l = w.querySelector('.bub-label'); if (l) l.textContent = open ? 'Fermer' : 'Contact';
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'prev' || a === 'next') {
+      const t = b.closest('[data-carousel]')?.querySelector('[data-track]');
+      if (t) t.scrollBy({ left: (a === 'next' ? 1 : -1) * Math.min(t.clientWidth * 0.8, 380), behavior: reduce ? 'auto' : 'smooth' });
+    } else if (a === 'pop') {
+      const wasA = b.classList.contains('popA');
+      b.classList.remove('popA', 'popB'); void b.offsetWidth; b.classList.add(wasA ? 'popB' : 'popA');
+    } else if (a === 'ms') {
+      const m = b.closest('.ms'); const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    } else if (a === 'bubble') {
+      const w = b.closest('[data-bubble]'); setBubble(w, w.dataset.open !== 'true');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const w = document.querySelector('[data-bubble][data-open="true"]');
+    if (w) { setBubble(w, false); w.querySelector('button[aria-controls]')?.focus(); }
+  });
+  document.querySelectorAll('form[data-proto]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault(); const m = f.querySelector('[data-msg]'); if (m) { m.hidden = false; m.focus(); }
+  }));
+})();
