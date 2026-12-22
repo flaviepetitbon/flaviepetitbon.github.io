@@ -45,6 +45,17 @@
       else t.scrollBy({ left: step, behavior: 'smooth' });
     }, 3200);
   });
+  const sels = document.querySelectorAll('.sel');
+  if (sels.length) {
+    if (reduce || !('IntersectionObserver' in window)) sels.forEach((x) => x.classList.add('on'));
+    else { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { threshold: 0.9 }); sels.forEach((x) => io.observe(x)); }
+  }
+  const top = document.querySelector('[data-totop]');
+  if (top) {
+    const tt = () => top.classList.toggle('show', window.scrollY > 500);
+    tt(); window.addEventListener('scroll', tt, { passive: true });
+    top.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  }
   const hd = document.querySelector('.site-header');
   if (hd) {
     const onScroll = () => hd.classList.toggle('scrolled', window.scrollY > 8);
