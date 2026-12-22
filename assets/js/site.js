@@ -18,8 +18,7 @@
     } else if (a === 'ms') {
       const m = b.closest('.ms'); const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false');
     } else if (a === 'boom') {
-      const w = b.closest('[data-boom]');
-      if (w.classList.contains('open')) { w.classList.remove('open'); setTimeout(() => w.classList.add('open'), 380); } else w.classList.add('open');
+      b.closest('[data-boom]').classList.add('open');
     } else if (a === 'bubble') {
       const w = b.closest('[data-bubble]'); setBubble(w, w.dataset.open !== 'true');
     }
@@ -28,6 +27,9 @@
     if (e.key !== 'Escape') return;
     const w = document.querySelector('[data-bubble][data-open="true"]');
     if (w) { setBubble(w, false); w.querySelector('button[aria-controls]')?.focus(); }
+  });
+  if ('IntersectionObserver' in window) document.querySelectorAll('[data-boom]').forEach((w) => {
+    new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) w.classList.remove('open'); })).observe(w);
   });
   document.querySelectorAll('[data-carousel][data-auto]').forEach((c) => {
     const t = c.querySelector('[data-track]'); if (!t || reduce) return;
