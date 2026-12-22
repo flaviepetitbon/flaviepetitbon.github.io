@@ -96,7 +96,7 @@ img{max-width:100%}
 .cta-grad{background:linear-gradient(90deg,#F2B2CF 0%,#E66CA6 28%,#DC4589 50%,#E66CA6 72%,#F2B2CF 100%)}
 .car{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:18px;align-items:center}
 .car .carr{position:static;margin:0}
-.otrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6px;padding:0 6px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.otrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6px;padding:18px 6px 36px;margin:-18px 0 -18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .ocard{flex:0 0 calc((100% - 40px) / 3);scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
 @media (max-width:1100px){.ocard{flex-basis:calc((100% - 20px) / 2)}}
 @media (max-width:700px){.car{grid-template-columns:minmax(0,1fr);}.car .carr{display:none}.ocard{flex-basis:100%}}
