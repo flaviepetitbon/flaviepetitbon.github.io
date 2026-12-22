@@ -17,6 +17,9 @@
       b.classList.remove('popA', 'popB'); void b.offsetWidth; b.classList.add(wasA ? 'popB' : 'popA');
     } else if (a === 'ms') {
       const m = b.closest('.ms'); const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    } else if (a === 'boom') {
+      const w = b.closest('[data-boom]');
+      if (w.classList.contains('open')) { w.classList.remove('open'); setTimeout(() => w.classList.add('open'), 380); } else w.classList.add('open');
     } else if (a === 'bubble') {
       const w = b.closest('[data-bubble]'); setBubble(w, w.dataset.open !== 'true');
     }
@@ -25,6 +28,20 @@
     if (e.key !== 'Escape') return;
     const w = document.querySelector('[data-bubble][data-open="true"]');
     if (w) { setBubble(w, false); w.querySelector('button[aria-controls]')?.focus(); }
+  });
+  document.querySelectorAll('[data-carousel][data-auto]').forEach((c) => {
+    const t = c.querySelector('[data-track]'); if (!t || reduce) return;
+    let paused = false, stopped = false;
+    c.addEventListener('mouseenter', () => { paused = true; }); c.addEventListener('mouseleave', () => { paused = false; });
+    c.addEventListener('focusin', () => { paused = true; }); c.addEventListener('focusout', () => { paused = false; });
+    c.addEventListener('click', (e) => { if (e.target.closest('[data-act]')) stopped = true; });
+    t.addEventListener('touchstart', () => { stopped = true; }, { passive: true });
+    setInterval(() => {
+      if (paused || stopped || document.hidden) return;
+      const card = t.firstElementChild; const step = card ? card.getBoundingClientRect().width + 20 : 300;
+      if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({ left: 0, behavior: 'smooth' });
+      else t.scrollBy({ left: step, behavior: 'smooth' });
+    }, 3200);
   });
   const hd = document.querySelector('.site-header');
   if (hd) {
