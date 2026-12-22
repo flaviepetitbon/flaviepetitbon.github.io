@@ -26,6 +26,11 @@
     const w = document.querySelector('[data-bubble][data-open="true"]');
     if (w) { setBubble(w, false); w.querySelector('button[aria-controls]')?.focus(); }
   });
+  const hd = document.querySelector('.site-header');
+  if (hd) {
+    const onScroll = () => hd.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
   document.querySelectorAll('form[data-proto]').forEach((f) => f.addEventListener('submit', (e) => {
     e.preventDefault(); const m = f.querySelector('[data-msg]'); if (m) { m.hidden = false; m.focus(); }
   }));
