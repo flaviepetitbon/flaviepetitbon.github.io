@@ -45,7 +45,14 @@
       else t.scrollBy({ left: step, behavior: 'smooth' });
     }, 3200);
   });
-  const sels = document.querySelectorAll('.sel');
+  document.querySelectorAll('.hlx').forEach((el) => {
+    if (el.dataset.split) return;
+    el.dataset.split = '1';
+    const t = el.textContent;
+    const esc = (ch) => ch === ' ' ? '&nbsp;' : ch.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    el.innerHTML = '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">' + esc(t) + '</span><span aria-hidden="true">' + [...t].map((ch, i) => '<span class="hlc" style="--i:' + i + '">' + esc(ch) + '</span>').join('') + '</span>';
+  });
+  const sels = document.querySelectorAll('.sel, .hlx');
   if (sels.length) {
     if (reduce || !('IntersectionObserver' in window)) sels.forEach((x) => x.classList.add('on'));
     else { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { threshold: 0.9 }); sels.forEach((x) => io.observe(x)); }
