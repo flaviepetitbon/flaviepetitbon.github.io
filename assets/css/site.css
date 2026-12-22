@@ -113,7 +113,7 @@ img{max-width:100%}
 .who-glow{background:radial-gradient(ellipse 62% 70% at 50% 50%,rgba(246,207,224,.65) 0%,rgba(250,226,237,.4) 45%,rgba(255,255,255,0) 75%)}
 .cta-grad .sel{background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3))}
 .cta-grad .sel::before,.cta-grad .sel::after{filter:brightness(0) invert(1)}
-.cta-chat{width:100%;max-width:460px;display:flex;flex-direction:column;gap:6px;margin:8px 0 6px;text-align:left}
+.cta-chat{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;text-align:left}
 .cta-chat .msg{font-size:15px;box-shadow:0 4px 14px rgba(160,20,80,.12)}
 .msg.notail .tail{display:none}.msg.me.white{background:#FFFFFF;color:#1E1E1E}.msg.me.white .tail{fill:#FFFFFF}
 .cta-lu{align-self:flex-end;font-size:11px;font-weight:600;opacity:.85;margin-top:-2px}
