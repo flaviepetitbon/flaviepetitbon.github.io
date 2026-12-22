@@ -55,7 +55,16 @@
   const sels = document.querySelectorAll('.sel, .hlx');
   if (sels.length) {
     if (reduce || !('IntersectionObserver' in window)) sels.forEach((x) => x.classList.add('on'));
-    else { const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)), { threshold: 0.9 }); sels.forEach((x) => io.observe(x)); }
+    else {
+      // un mot sur rectangle est masqué au départ : on surveille le titre qui le contient
+      const io = new IntersectionObserver((es) => es.forEach((e) => (e.target._hl || [e.target]).forEach((x) => x.classList.toggle('on', e.isIntersecting))), { threshold: 0.9 });
+      sels.forEach((x) => {
+        if (!x.classList.contains('hlx')) { io.observe(x); return; }
+        const p = x.parentElement;
+        if (!p._hl) { p._hl = []; io.observe(p); }
+        p._hl.push(x);
+      });
+    }
   }
   const top = document.querySelector('[data-totop]');
   if (top) {

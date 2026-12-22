@@ -120,20 +120,14 @@ img{max-width:100%}
 .msg.notail .tail{display:none}.msg.me.white{background:#FFFFFF;color:#1E1E1E}.msg.me.white .tail{fill:#FFFFFF}
 .cta-lu{align-self:flex-end;font-size:11px;font-weight:600;opacity:.85;margin-top:-2px}
 .hlx{display:inline-block;position:relative;transform:rotate(var(--rot))}
-html.js .hlx{transform-origin:0 50%;transform:rotate(0deg) scaleX(0)}
-html.js .hlx.on{animation:hlIn .8s cubic-bezier(.2,.9,.3,1) both}
-@keyframes hlIn{0%{transform:rotate(0deg) scaleX(0)}55%{transform:rotate(calc(var(--rot) * 2.6)) scaleX(1.04)}78%{transform:rotate(calc(var(--rot) * .5)) scaleX(.99)}100%{transform:rotate(var(--rot)) scaleX(1)}}
 .hlx .hlc{display:inline-block}
-html.js .hlx .hlc{opacity:0;transform:translateY(.55em) rotate(10deg)}
-html.js .hlx.on .hlc{animation:hlC .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.3s + var(--i) * 35ms)}
+html.js .hlx{clip-path:inset(-20% 100% -20% 0 round 12px)}
+html.js .hlx.on{animation:hlIn .7s cubic-bezier(.65,0,.35,1) both}
+@keyframes hlIn{to{clip-path:inset(-20% 0 -20% 0 round 12px)}}
+html.js .hlx .hlc{opacity:0;transform:translateY(.18em)}
+html.js .hlx.on .hlc{animation:hlC .45s ease-out both;animation-delay:calc(.25s + var(--i) * 22ms)}
 @keyframes hlC{to{opacity:1;transform:none}}
-html.js .hlx::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:160% 0;opacity:0}
-html.js .hlx.on::before{animation:hlShine .9s .85s ease-out both}
-@keyframes hlShine{0%{opacity:1;background-position:160% 0}100%{opacity:1;background-position:-60% 0}}
-html.js .hlx::after{content:"✦";position:absolute;right:-.42em;top:-.5em;font-size:.42em;line-height:1;color:#D4DC2F;text-shadow:0 0 6px rgba(255,255,255,.9);pointer-events:none;opacity:0}
-html.js .hlx.on::after{animation:hlSpark 1.1s 1s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes hlSpark{0%{opacity:0;transform:scale(0) rotate(-90deg)}45%{opacity:1;transform:scale(1.25) rotate(20deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
-@media (prefers-reduced-motion: reduce){html.js .hlx,html.js .hlx.on{animation:none;transform:rotate(var(--rot))}html.js .hlx .hlc,html.js .hlx.on .hlc{animation:none;opacity:1;transform:none}html.js .hlx::before,html.js .hlx::after{animation:none!important;opacity:0}}
+@media (prefers-reduced-motion: reduce){html.js .hlx,html.js .hlx.on{animation:none;clip-path:none}html.js .hlx .hlc,html.js .hlx.on .hlc{animation:none;opacity:1;transform:none}}
 .totop{position:fixed;left:20px;bottom:clamp(20px,6vh,52px);z-index:49;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#D81B70;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:0 0 0 .5px rgba(30,30,30,.12),0 8px 22px rgba(30,30,30,.12),inset 0 1px 1px #FFFFFF;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
 .totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{transform:translateY(-2px)}.who-tag{position:absolute;z-index:3;transform:translate(-50%,-50%);white-space:nowrap}
 @media (max-width:1220px){.who{height:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 4px}.who-orb,.who-orb2,.who-dot{display:none}.who-tag{position:static!important;transform:none!important}.who-ph{position:relative;left:auto;top:auto;transform:none;width:100%;display:flex;justify-content:center;margin-bottom:34px}.who-ring{width:min(280px,70vw);height:min(280px,70vw)}}}
