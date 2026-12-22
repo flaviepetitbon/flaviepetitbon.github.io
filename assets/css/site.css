@@ -7,6 +7,11 @@
 .proto-msg{background:#EEF1B4;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
 body{margin:0}
 a{color:#1E1E1E}a:hover{color:#D81B70}
+.site-footer{background:#F6F5F4;color:#4A4946;font-family:Montserrat,system-ui,sans-serif;padding:64px clamp(16px,4vw,48px) 96px}
+.site-footer nav a{text-decoration:none}
+.footer-tagline,.site-footer a:hover,.site-footer a:focus-visible{color:#9E1052}
+.footer-tagline{margin:0;font-family:Mynerve,cursive;font-size:24px}
+.footer-legal{border-top:1px solid #D9D8D4;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:12px}
 img{max-width:100%}
 .ph{transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.ph:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 22px 40px rgba(30,30,30,.18)!important}
 .btn{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 5px 0 #1E1E1E}
