@@ -21,7 +21,6 @@ Site statique (HTML, CSS, un peu de JavaScript), sans outil de build : il suffit
 
 Les éléments entre crochets (`[Prénom Nom]`…) et les zones grisées « photo à venir » sont des emplacements à remplir.
 
-- Coordonnées : lien LinkedIn.
 - Témoignages clients réels.
 - Visuels de La Boutique du Patrimoine (Reels, carrousels, LBDP Mag', ateliers).
 - Tarifs à confirmer (issus du catalogue 2027 V3).
