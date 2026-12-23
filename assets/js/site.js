@@ -60,6 +60,14 @@
   if (hd) {
     const onScroll = () => hd.classList.toggle('scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const bg = hd.querySelector('.hd-burger');
+    if (bg) {
+      const setOpen = (o) => { hd.classList.toggle('open', o); bg.setAttribute('aria-expanded', o); bg.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
+      bg.addEventListener('click', () => setOpen(!hd.classList.contains('open')));
+      hd.querySelectorAll('.hd-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', (e) => { if (!hd.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hd.classList.contains('open')) { setOpen(false); bg.focus(); } });
+    }
   }
   document.querySelectorAll('form[data-proto]').forEach((f) => f.addEventListener('submit', (e) => {
     e.preventDefault(); const m = f.querySelector('[data-msg]'); if (m) { m.hidden = false; m.focus(); }
