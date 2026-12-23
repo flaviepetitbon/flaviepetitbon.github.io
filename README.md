@@ -25,4 +25,4 @@ Les éléments entre crochets (`[ton e-mail pro]`, `[@ton_compte]`, `[Prénom No
 - Témoignages clients réels.
 - Visuels de La Boutique du Patrimoine (Reels, carrousels, LBDP Mag', ateliers).
 - Tarifs à confirmer (issus du catalogue 2027 V3).
-- Formulaire de contact à relier à un service d'envoi (Formspree, Netlify Forms…).
+- Formulaire de contact : relié à Web3Forms (clé publique `access_key` dans `contact.html`).
