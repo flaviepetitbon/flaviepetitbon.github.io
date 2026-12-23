@@ -23,6 +23,7 @@
       const w = b.closest('[data-bubble]'); setBubble(w, w.dataset.open !== 'true');
     }
   });
+  document.querySelectorAll('.bub-panel a[href*="#"]').forEach((l) => l.addEventListener('click', () => setBubble(l.closest('[data-bubble]'), false)));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const w = document.querySelector('[data-bubble][data-open="true"]');
@@ -73,14 +74,8 @@
     e.preventDefault();
     const m = f.querySelector('[data-msg]'), b = f.querySelector('[type=submit]');
     const say = (t, ok) => { m.textContent = t; m.dataset.ok = ok; m.hidden = false; m.focus(); };
-    const d = new FormData(f), key = d.get('access_key');
+    const d = new FormData(f);
     if (d.get('botcheck')) return;
-    if (!key) {
-      const body = 'De : ' + d.get('nom') + ' (' + d.get('email') + ')\n' + (d.get('activite') ? 'Activité : ' + d.get('activite') + '\n' : '') + (d.getAll('type').length ? 'Projet : ' + d.getAll('type').join(', ') + '\n' : '') + '\n' + d.get('message');
-      window.location.href = 'mailto:flaviepetitbonpro@gmail.com?subject=' + encodeURIComponent('Message depuis le site') + '&body=' + encodeURIComponent(body);
-      say('Ta messagerie s’ouvre avec ton message : il ne reste plus qu’à l’envoyer ✦', true);
-      return;
-    }
     d.set('projet', d.getAll('type').join(', ')); d.delete('type');
     b.disabled = true;
     try {
@@ -88,7 +83,7 @@
       const j = await r.json();
       if (!j.success) throw new Error(j.message);
       f.reset(); say('Merci ! Ton message est bien parti, je te réponds très vite ✦', true);
-    } catch (err) { say('Oups, l’envoi n’a pas marché. Écris-moi directement à flaviepetitbonpro@gmail.com', false); }
+    } catch (err) { say('Oups, l’envoi n’a pas marché. Réessaie dans quelques minutes.', false); }
     b.disabled = false;
   }));
 })();
